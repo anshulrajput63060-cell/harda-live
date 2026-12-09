@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="चित्र उपलब्ध नहीं">
+  <rect width="1200" height="675" fill="#f4f1ec"/>
+  <g fill="none" stroke="#c9c1b6" stroke-width="6">
+    <rect x="440" y="215" width="320" height="230"/>
+    <path d="M465 405l85-95 70 72 55-48 60 71"/>
+    <circle cx="700" cy="275" r="26"/>
+  </g>
+  <text x="600" y="510" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#8a8175">हरदा लाइव</text>
+  <text x="600" y="556" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#a49a8c">चित्र उपलब्ध नहीं है</text>
+</svg>

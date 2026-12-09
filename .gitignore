@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+# builds
+dist/
+target/
+build/
+# env & secrets
+.env
+.env.local
+.env.*.local
+# tooling
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.iml
+# uploads
+backend/uploads/
+# local runtime data (H2 database)
+backend/data/
+# local tool state
+.freebuff/
+.cloud-attachments/

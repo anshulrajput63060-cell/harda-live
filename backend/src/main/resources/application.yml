@@ -1,0 +1,56 @@
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: harda-live-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/harda_live?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata&characterEncoding=utf8}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+        jdbc:
+          time_zone: Asia/Kolkata
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  jwt:
+    # Override in production with a long random value (>= 32 chars).
+    secret: ${JWT_SECRET:harda-live-development-secret-key-change-me-please-32}
+    expiration-hours: ${JWT_EXPIRATION_HOURS:12}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173}
+  uploads:
+    directory: ${UPLOAD_DIR:./uploads}
+    public-base-url: ${UPLOAD_PUBLIC_URL:/uploads}
+  seed-demo:
+    enabled: ${SEED_DEMO:true}
+  site:
+    url: ${SITE_URL:http://localhost:5173}
+
+logging:
+  level:
+    root: INFO
+    com.hardalive: INFO
+    org.springframework.security: WARN
