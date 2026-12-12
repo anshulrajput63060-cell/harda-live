@@ -25,3 +25,8 @@ backend/data/
 # local check screenshots
 screenshots/
 *.tsbuildinfo
+
+# local runtime tools
+tools/
+backend/target/
+backend/data/
