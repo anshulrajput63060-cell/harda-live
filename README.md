@@ -3,21 +3,37 @@
 Harda district (Madhya Pradesh) ki hyperlocal news aur community website.
 Frontend: React + Vite + TypeScript. Backend: Spring Boot + MySQL.
 
-## Live website
+## Kahan chal rahi hai
 
-https://anshulrajput63060-cell.github.io/
+| Jagah | Link | Kya chalta hai |
+| --- | --- | --- |
+| GitHub Pages (live) | https://anshulrajput63060-cell.github.io/ | Sirf website. Demo data. Admin nahi chalta. |
+| Tumhara computer | http://localhost:5173 | Website + admin panel, poora data. |
+| Ashtayi public link | `start-public-link.cmd` | Tumhare computer se chalta hai. Computer band = link band. |
 
-Ye GitHub Pages par static build hai. Data `frontend/public/data/site-data.json` se aata hai.
-Naya data daalne ke liye API chalu karke ye chalayein:
+GitHub wali site internet par rehti hai. Baaki do jagah tumhare computer se chalti hain.
+
+## Roz site chalana
+
+`C:\Users\DELL\Desktop\ProgramingAnshul\harda-live` me `start-site.cmd` par double click karo.
+API aur website dono chalu ho jayenge. Browser khud khulega.
+
+## GitHub wali site update karna
+
+1. `start-site.cmd` chalao.
+2. Admin panel (`http://localhost:5173/admin/login`) se nayi khabrein jodo.
+3. `publish-site.cmd` par double click karo.
+4. 3-5 minute baad https://anshulrajput63060-cell.github.io/ par nayi khabrein dikhengi.
+
+Publish script ye karta hai:
 
 ```bash
-bun scripts/build-static-data.mjs
-bash scripts/build-static-site.sh
+bun scripts/build-static-data.mjs   # API se data ka snapshot
+bash scripts/build-static-site.sh   # static build
+# phir frontend/dist ko anshulrajput63060-cell.github.io repo me push
 ```
 
-Phir `frontend/dist` ko `anshulrajput63060-cell.github.io` repo me push karein.
-
-## Local par kaise chalayein
+## Developer ke liye local setup
 
 ```bash
 # 1. API (H2 dev database, port 8080)
