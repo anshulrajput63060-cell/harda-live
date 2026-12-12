@@ -2,6 +2,8 @@
 
 **Website yahan khulti hai: https://anshulrajput63060-cell.github.io/**
 
+[![Harda Live website](docs/preview.png)](https://anshulrajput63060-cell.github.io/)
+
 Harda district (Madhya Pradesh) ki hyperlocal news aur community website.
 Frontend: React + Vite + TypeScript. Backend: Spring Boot + MySQL.
 
