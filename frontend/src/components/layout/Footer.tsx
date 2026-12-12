@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { useSiteSettings } from "@/lib/site";
 import { postData, apiMessage } from "@/lib/api";
 import { toast } from "sonner";
+import { useTr } from "@/lib/i18n";
 
 const COLUMNS = [
   {
@@ -43,6 +44,7 @@ const COLUMNS = [
 ];
 
 export function Footer() {
+  const tr = useTr();
   const settings = useSiteSettings();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
@@ -53,7 +55,7 @@ export function Footer() {
     setBusy(true);
     try {
       await postData("/public/newsletter", { email: email.trim() });
-      toast.success("सब्सक्रिप्शन सफल — धन्यवाद!");
+      toast.success(tr("सब्सक्रिप्शन सफल — धन्यवाद!"));
       setEmail("");
     } catch (error) {
       toast.error(apiMessage(error));
@@ -67,9 +69,9 @@ export function Footer() {
       <div className="border-b border-white/10">
         <div className="container-page flex flex-col gap-5 py-7 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="font-serif text-[19px] font-semibold text-white">मॉर्निंग ब्रीफ़</p>
+            <p className="font-serif text-[19px] font-semibold text-white">{tr("मॉर्निंग ब्रीफ़")}</p>
             <p className="mt-1 text-[14.5px] text-white/50">
-              हर सुबह हरदा की बड़ी खबरें — सीधे आपके इनबॉक्स में, कोई शोर नहीं।
+              {tr("हर सुबह हरदा की बड़ी खबरें — सीधे आपके इनबॉक्स में, कोई शोर नहीं।")}
             </p>
           </div>
           <form onSubmit={subscribe} className="flex w-full max-w-md gap-2">
@@ -78,8 +80,8 @@ export function Footer() {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="आपका ईमेल पता"
-              aria-label="ईमेल पता"
+              placeholder={tr("आपका ईमेल पता")}
+              aria-label={tr("ईमेल पता")}
               className="rounded-none border-white/15 bg-white/5 text-white placeholder:text-white/35 focus-visible:border-white/40 focus-visible:ring-white/20"
             />
             <button
@@ -88,7 +90,7 @@ export function Footer() {
               className="inline-flex shrink-0 items-center gap-2 bg-brand px-4 text-[12px] font-bold uppercase tracking-[0.1em] text-brand-foreground transition-colors hover:bg-brand/90 disabled:opacity-60"
             >
               <Send className="h-3.5 w-3.5" />
-              {busy ? "भेज रहे…" : "सब्सक्राइब"}
+              {busy ? tr("भेज रहे…") : tr("सब्सक्राइब")}
             </button>
           </form>
         </div>
@@ -149,12 +151,14 @@ export function Footer() {
 
         {COLUMNS.map((column) => (
           <div key={column.title}>
-            <h3 className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/35">{column.title}</h3>
+            <h3 className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-white/35">
+              {tr(column.title)}
+            </h3>
             <ul className="mt-4 space-y-3 text-[14.5px]">
               {column.links.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to} className="text-white/60 transition-colors hover:text-brand">
-                    {link.label}
+                    {tr(link.label)}
                   </Link>
                 </li>
               ))}
@@ -166,22 +170,22 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-3 py-5 text-[12.5px] text-white/35 md:flex-row">
           <p>
-            © {new Date().getFullYear()} {settings.siteName}. सर्वाधिकार सुरक्षित।
+            © {new Date().getFullYear()} {settings.siteName}. {tr("सर्वाधिकार सुरक्षित।")}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link to="/privacy" className="hover:text-white/70">
-              प्राइवेसी
+              {tr("प्राइवेसी")}
             </Link>
             <Link to="/terms" className="hover:text-white/70">
-              शर्तें
+              {tr("शर्तें")}
             </Link>
             <Link to="/disclaimer" className="hover:text-white/70">
-              डिस्क्लेमर
+              {tr("डिस्क्लेमर")}
             </Link>
             <Link to="/sitemap" className="hover:text-white/70">
-              साइटमैप
+              {tr("साइटमैप")}
             </Link>
-            <span className="tracking-[0.14em]">हरदा · म.प्र.</span>
+            <span className="tracking-[0.14em]">{tr("हरदा · म.प्र.")}</span>
           </div>
         </div>
       </div>

@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import { Megaphone, Newspaper } from "lucide-react";
 import { getData } from "@/lib/api";
 import { useApi } from "@/hooks/useApi";
 import { useSeo } from "@/lib/seo";
 import type { HomeData } from "@/types";
 import { CardSkeleton, ErrorState, SectionHeading, EmptyState } from "@/components/common/States";
+import { useTr } from "@/lib/i18n";
 import { ArticleCard } from "@/components/news/ArticleCard";
 import {
   AnnouncementsStrip,
@@ -18,6 +20,7 @@ import {
 } from "@/components/home/HomeSections";
 
 export default function Home() {
+  const tr = useTr();
   const { data, loading, error, reload } = useApi<HomeData>(() => getData<HomeData>("/public/home"), []);
 
   useSeo({
@@ -73,11 +76,11 @@ export default function Home() {
     return (
       <div className="container-page py-16">
         <EmptyState
-          title="अभी कोई खबर प्रकाशित नहीं हुई"
-          description="एडमिन पैनल से पहली खबर प्रकाशित करें — होमपेज स्वतः भर जाएगा।"
+          title={tr("अभी कोई खबर प्रकाशित नहीं हुई")}
+          description={tr("एडमिन पैनल से पहली खबर प्रकाशित करें — होमपेज स्वतः भर जाएगा।")}
           action={
             <Link to="/admin/login" className="text-[15px] font-semibold text-primary hover:underline">
-              एडमिन पैनल खोलें →
+              {tr("एडमिन पैनल खोलें →")}
             </Link>
           }
         />
@@ -97,11 +100,11 @@ export default function Home() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <SectionHeading
-              title="ताज़ा खबरें"
-              subtitle="हरदा जिले से अभी की अपडेट"
+              title={tr("ताज़ा खबरें")}
+              subtitle={tr("हरदा जिले से अभी की अपडेट")}
               action={
                 <Link to="/news" className="text-[13px] font-semibold text-primary hover:underline">
-                  सभी खबरें →
+                  {tr("सभी खबरें →")}
                 </Link>
               }
             />
@@ -124,28 +127,66 @@ export default function Home() {
       <GalleryGrid items={data.gallery} />
 
       <section className="container-page mt-14">
-        <div className="flex flex-col gap-5 border-y border-border py-8 md:flex-row md:items-center md:justify-between">
-          <div className="max-w-2xl">
-            <p className="kicker">आपकी आवाज़</p>
-            <h2 className="mt-2 font-serif text-[1.7rem] font-bold tracking-tight sm:text-[2rem]">
-              आपके इलाके की खबर, सबसे पहले हरदा लाइव पर।
-            </h2>
-            <p className="mt-1.5 text-[15px] leading-relaxed text-muted-foreground">
-              कोई खबर, शिकायत या सुझाव है? हमें भेजें — हमारी टीम सत्यापन के बाद प्रकाशित करेगी।
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
+        <SectionHeading
+          title={tr("आप भी भेजें")}
+          subtitle={tr("खबर हो या प्रचार — नीचे फ़ॉर्म में विवरण भरें, हमारी टीम संपर्क करेगी")}
+        />
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          <div className="border border-border p-5 sm:p-6">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-brand text-brand-foreground">
+                <Newspaper className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="font-serif text-[1.3rem] font-bold leading-tight">
+                  {tr("खबर या सूचना भेजें")}
+                </h3>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
+                  {tr(
+                    "मोहल्ले, गाँव या शहर की खबर, शिकायत या सूचना पूरी जानकारी के साथ भेजें। सत्यापन के बाद प्रकाशित होगी।",
+                  )}
+                </p>
+              </div>
+            </div>
+            <ul className="mt-4 space-y-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
+              <li>{tr("— शीर्षक, स्थान और खबर का विवरण")}</li>
+              <li>{tr("— आपका नाम, फ़ोन और ईमेल")}</li>
+              <li>{tr("— फोटो लिंक (वैकल्पिक)")}</li>
+            </ul>
             <Link
               to="/submit-news"
-              className="inline-flex h-11 items-center bg-primary px-5 text-[13px] font-bold uppercase tracking-[0.08em] text-primary-foreground hover:bg-primary/90"
+              className="mt-5 inline-flex h-11 items-center bg-primary px-5 text-[13px] font-bold uppercase tracking-[0.08em] text-primary-foreground hover:bg-primary/90"
             >
-              खबर भेजें
+              {tr("खबर भेजें →")}
             </Link>
+          </div>
+
+          <div className="border border-border p-5 sm:p-6">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-primary text-primary-foreground">
+                <Megaphone className="h-5 w-5" />
+              </span>
+              <div className="min-w-0">
+                <h3 className="font-serif text-[1.3rem] font-bold leading-tight">
+                  {tr("विज्ञापन या प्रचार कराएँ")}
+                </h3>
+                <p className="mt-1.5 text-[14.5px] leading-relaxed text-muted-foreground">
+                  {tr(
+                    "दुकान, ऑफर, कार्यक्रम या किसी भी चीज़ का प्रचार हरदा के दर्शकों तक पहुँचाएँ। पैकेज और रेट की जानकारी लें।",
+                  )}
+                </p>
+              </div>
+            </div>
+            <ul className="mt-4 space-y-1.5 text-[13.5px] leading-relaxed text-muted-foreground">
+              <li>{tr("— बिज़नेस का नाम और संपर्क नंबर")}</li>
+              <li>{tr("— क्या प्रचार करना है और कब तक")}</li>
+              <li>{tr("— बजट या पैकेज (वैकल्पिक)")}</li>
+            </ul>
             <Link
-              to="/contact"
-              className="inline-flex h-11 items-center border border-border px-5 text-[13px] font-bold uppercase tracking-[0.08em] hover:border-primary hover:text-primary"
+              to="/advertise"
+              className="mt-5 inline-flex h-11 items-center border border-border px-5 text-[13px] font-bold uppercase tracking-[0.08em] hover:border-primary hover:text-primary"
             >
-              संपर्क करें
+              {tr("प्रचार की जानकारी लें →")}
             </Link>
           </div>
         </div>

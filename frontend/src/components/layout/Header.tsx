@@ -1,15 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { Bookmark, Facebook, Instagram, Menu, Moon, Search, Sun, X, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { formatDate } from "@/lib/format";
-import { useLang } from "@/lib/i18n";
+import { useLang, useTr } from "@/lib/i18n";
 import { useTheme } from "@/context/providers";
 import { useSiteSettings } from "@/lib/site";
 import { getData } from "@/lib/api";
 import type { Category } from "@/types";
+
+const NAV_LINKS = [{ to: "/", label: "होम", end: true }];
 
 const STATIC_LINKS = [
   { to: "/news", label: "समाचार" },
@@ -59,11 +61,42 @@ export function Header() {
   const settings = useSiteSettings();
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang } = useLang();
+  const tr = useTr();
   const location = useLocation();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [categories, setCategories] = useState<Category[]>([]);
+  const navRef = useRef<HTMLElement>(null);
+  const [bar, setBar] = useState({ left: 0, width: 0, visible: false });
+
+  const moveBarTo = (element: HTMLElement | null) => {
+    if (!element) return;
+    // Measure the label itself, so the bar hugs the text like a news channel underline.
+    const target = element.querySelector<HTMLElement>("[data-hb]") ?? element;
+    setBar({ left: target.offsetLeft - 6, width: target.offsetWidth + 12, visible: true });
+  };
+
+  const activeItem = () => {
+    const nav = navRef.current;
+    if (!nav) return null;
+    return nav.querySelector<HTMLElement>('[data-active="true"]');
+  };
+
+  useEffect(() => {
+    moveBarTo(activeItem());
+  }, [location.pathname, lang, categories.length]);
+
+  useEffect(() => {
+    const onResize = () => moveBarTo(activeItem());
+    const timer = window.setTimeout(() => moveBarTo(activeItem()), 350);
+    window.addEventListener("resize", onResize);
+    document.fonts?.ready.then(() => moveBarTo(activeItem()));
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   useEffect(() => {
     getData<Category[]>("/public/categories")
@@ -93,16 +126,16 @@ export function Header() {
           <div className="flex items-center gap-3">
             <span>{formatDate(new Date().toISOString(), lang)}</span>
             <span className="h-2.5 w-px bg-background/25" />
-            <span className="text-background/55">हरदा, मध्य प्रदेश</span>
+            <span className="text-background/55">{tr("हरदा, मध्य प्रदेश")}</span>
             <span className="h-2.5 w-px bg-background/25" />
-            <span className="text-background/55">स्वतंत्र स्थानीय पत्रकारिता</span>
+            <span className="text-background/55">{tr("स्वतंत्र स्थानीय पत्रकारिता")}</span>
           </div>
           <div className="flex items-center gap-4">
             <Link to="/submit-news" className="hover:text-background">
-              खबर भेजें
+              {tr("खबर भेजें")}
             </Link>
             <Link to="/advertise" className="hover:text-background">
-              विज्ञापन
+              {tr("विज्ञापन")}
             </Link>
             <span className="h-2.5 w-px bg-background/25" />
             <div className="flex items-center gap-2.5">
@@ -131,20 +164,20 @@ export function Header() {
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="खबर खोजें…"
-                aria-label="खोजें"
+                placeholder={tr("खबर खोजें…")}
+                aria-label={tr("खोजें")}
                 className="h-10 rounded-none border-0 border-b border-border bg-transparent pl-6 pr-2 text-[15.5px] focus-visible:border-brand focus-visible:ring-0 focus-visible:ring-offset-0"
               />
             </div>
           </form>
 
           <div className="flex items-center gap-0.5">
-            <Button variant="ghost" size="icon" asChild aria-label="खबर खोजें" className="md:hidden">
+            <Button variant="ghost" size="icon" asChild aria-label={tr("खबर खोजें")} className="md:hidden">
               <Link to="/search">
                 <Search className="h-[19px] w-[19px]" />
               </Link>
             </Button>
-            <Button variant="ghost" size="icon" asChild aria-label="सेव की गई खबरें">
+            <Button variant="ghost" size="icon" asChild aria-label={tr("सेव की गई खबरें")}>
               <Link to="/bookmarks">
                 <Bookmark className="h-[17px] w-[17px]" />
               </Link>
@@ -153,13 +186,13 @@ export function Header() {
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
-              aria-label={theme === "dark" ? "लाइट मोड" : "डार्क मोड"}
+              aria-label={tr(theme === "dark" ? "लाइट मोड" : "डार्क मोड")}
             >
               {theme === "dark" ? <Sun className="h-[17px] w-[17px]" /> : <Moon className="h-[17px] w-[17px]" />}
             </Button>
             <button
               onClick={() => setLang(lang === "hi" ? "en" : "hi")}
-              aria-label="भाषा बदलें"
+              aria-label={tr("भाषा बदलें")}
               className="ml-1 hidden border border-border px-1.5 py-1 font-latin text-[11px] font-bold uppercase tracking-wider text-muted-foreground hover:border-primary hover:text-primary sm:block"
             >
               {lang === "hi" ? "EN" : "हिं"}
@@ -169,7 +202,7 @@ export function Header() {
               size="icon"
               className="lg:hidden"
               onClick={() => setMobileOpen(true)}
-              aria-label="मेनू"
+              aria-label={tr("मेनू")}
             >
               <Menu className="h-5 w-5" />
             </Button>
@@ -180,43 +213,51 @@ export function Header() {
       {/* Sticky navigation */}
       <div className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
         <div className="container-page hidden items-center justify-between lg:flex">
-          <nav className="flex items-center">
-            <NavLink
-              to="/"
-              end
-              className={({ isActive }) =>
-                cn(
-                  "border-b-2 border-transparent py-4 pr-5 text-[14px] font-bold uppercase tracking-[0.08em] text-foreground/80 transition-colors hover:text-primary",
-                  isActive && "border-brand text-foreground",
-                )
-              }
-            >
-              होम
-            </NavLink>
-            {STATIC_LINKS.map((item) => (
+          <nav
+            ref={navRef}
+            className="relative flex items-center"
+            onMouseLeave={() => moveBarTo(activeItem())}
+          >
+            <span
+              aria-hidden
+              className="pointer-events-none absolute bottom-0 left-0 h-[3px] rounded-full bg-brand shadow-[0_0_0_1px_rgba(0,0,0,0.04)] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+              style={{
+                transform: `translateX(${bar.left}px)`,
+                width: bar.width,
+                opacity: bar.visible ? 1 : 0,
+              }}
+            />
+            {[...NAV_LINKS, ...STATIC_LINKS].map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
+                end={"end" in item && Boolean(item.end)}
+                onMouseEnter={(event) => moveBarTo(event.currentTarget)}
+                onFocus={(event) => moveBarTo(event.currentTarget)}
                 className={({ isActive }) =>
                   cn(
-                    "whitespace-nowrap border-b-2 border-transparent px-3.5 py-4 text-[14px] font-bold uppercase tracking-[0.08em] text-foreground/80 transition-colors hover:text-primary",
-                    isActive && "border-brand text-foreground",
+                    "relative whitespace-nowrap px-3.5 py-4 text-[14px] font-bold uppercase tracking-[0.08em] transition-colors",
+                    isActive ? "text-foreground" : "text-foreground/70 hover:text-foreground",
                   )
                 }
               >
-                {item.label}
+                {({ isActive }) => (
+                  <span data-active={isActive ? "true" : "false"} data-hb className="block">
+                    {tr(item.label)}
+                  </span>
+                )}
               </NavLink>
             ))}
           </nav>
           <div className="flex items-center gap-5 text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
             <Link to="/sitemap" className="hover:text-primary">
-              साइटमैप
+              {tr("साइटमैप")}
             </Link>
             <Link to="/faq" className="hover:text-primary">
-              सहायता
+              {tr("सहायता")}
             </Link>
             <Link to="/admin/login" className="hover:text-primary">
-              एडमिन
+              {tr("एडमिन")}
             </Link>
           </div>
         </div>
@@ -224,7 +265,7 @@ export function Header() {
         {/* Mobile category rail */}
         <div className="container-page flex items-center gap-4 overflow-x-auto py-2.5 no-scrollbar lg:hidden">
           <NavLink to="/" end className="kicker whitespace-nowrap py-1 text-foreground/70">
-            होम
+            {tr("होम")}
           </NavLink>
           {STATIC_LINKS.map((item) => (
             <NavLink
@@ -232,12 +273,12 @@ export function Header() {
               to={item.to}
               className={({ isActive }) =>
                 cn(
-                  "whitespace-nowrap py-1 text-[14px] font-semibold text-muted-foreground",
-                  isActive && "text-primary",
+                  "whitespace-nowrap border-b-2 border-transparent pb-0.5 pt-1 text-[14px] font-semibold text-muted-foreground transition-colors",
+                  isActive ? "border-brand text-foreground" : "hover:text-foreground",
                 )
               }
             >
-              {item.label}
+              {tr(item.label)}
             </NavLink>
           ))}
         </div>
@@ -250,14 +291,14 @@ export function Header() {
           <aside className="absolute inset-y-0 right-0 flex w-[86%] max-w-xs flex-col border-l border-border bg-background">
             <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <Brand compact />
-              <button onClick={() => setMobileOpen(false)} aria-label="बंद करें">
+              <button onClick={() => setMobileOpen(false)} aria-label={tr("बंद करें")}>
                 <X className="h-5 w-5" />
               </button>
             </div>
             <form onSubmit={submitSearch} className="border-b border-border p-4">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="खोजें…" className="pl-9" />
+                <Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={tr("खोजें…")} className="pl-9" />
               </div>
             </form>
             <nav className="flex-1 overflow-y-auto py-2">
@@ -277,7 +318,7 @@ export function Header() {
                 </NavLink>
               ))}
               <p className="px-5 pb-1 pt-4 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground">
-                श्रेणियाँ
+                {tr("श्रेणियाँ")}
               </p>
               {categories.map((category) => (
                 <NavLink
@@ -291,7 +332,7 @@ export function Header() {
             </nav>
             <div className="border-t border-border p-4 text-xs text-muted-foreground">
               <Link to="/submit-news" className="font-semibold text-primary">
-                अपनी खबर भेजें →
+                {tr("अपनी खबर भेजें →")}
               </Link>
             </div>
           </aside>

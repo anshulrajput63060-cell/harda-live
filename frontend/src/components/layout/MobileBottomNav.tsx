@@ -1,6 +1,7 @@
 import { Home, Newspaper, CalendarDays, Stethoscope, Search } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { useTr } from "@/lib/i18n";
 
 const ITEMS = [
   { to: "/", label: "होम", icon: Home, end: true },
@@ -12,6 +13,7 @@ const ITEMS = [
 
 export function MobileBottomNav() {
   const navigate = useNavigate();
+  const tr = useTr();
   return (
     <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
       <div className="grid grid-cols-5">
@@ -42,7 +44,7 @@ export function MobileBottomNav() {
                   )}
                 />
                 <Icon className="h-[21px] w-[21px]" />
-                {label}
+                {tr(label)}
               </>
             )}
           </NavLink>

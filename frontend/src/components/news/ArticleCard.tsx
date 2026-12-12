@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Clock } from "lucide-react";
 import { SmartImage } from "@/components/common/SmartImage";
 import { formatDate } from "@/lib/format";
-import { useLang } from "@/lib/i18n";
+import { useLang, useTr } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import type { Article } from "@/types";
 
@@ -25,6 +25,7 @@ export function CategoryTag({ article }: { article: Article }) {
 
 function MetaRow({ article, tone = "muted" }: { article: Article; tone?: "muted" | "light" }) {
   const { lang } = useLang();
+  const tr = useTr();
   const muted = tone === "light" ? "text-white/70" : "text-muted-foreground";
   const dot = tone === "light" ? "bg-white/30" : "bg-border";
   return (
@@ -32,7 +33,7 @@ function MetaRow({ article, tone = "muted" }: { article: Article; tone?: "muted"
       <span>{formatDate(article.publishedAt, lang)}</span>
       <span className={cn("h-2.5 w-px", dot)} />
       <span className="inline-flex items-center gap-1">
-        <Clock className="h-3 w-3" /> {article.readingTime} मिनट
+        <Clock className="h-3 w-3" /> {article.readingTime} {tr("मिनट")}
       </span>
     </div>
   );
@@ -46,6 +47,7 @@ export function ArticleCard({
   className,
 }: Props) {
   const { lang } = useLang();
+  const tr = useTr();
   const href = `/news/${article.slug}`;
   const title = lang === "en" && article.titleEn ? article.titleEn : article.title;
   const excerpt = lang === "en" && article.excerptEn ? article.excerptEn : article.excerpt;
@@ -72,12 +74,12 @@ export function ArticleCard({
               ) : null}
               {article.breaking ? (
                 <span className="border border-white/30 px-1.5 py-0.5 text-[10.5px] font-bold uppercase tracking-[0.12em] text-white">
-                  ब्रेकिंग
+                  {tr("ब्रेकिंग")}
                 </span>
               ) : null}
               {article.sponsored ? (
                 <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-white/60">
-                  विज्ञापन
+                  {lang === "en" ? "Sponsored" : "विज्ञापन"}
                 </span>
               ) : null}
             </div>
@@ -157,7 +159,7 @@ export function ArticleCard({
           <CategoryTag article={article} />
           {article.sponsored ? (
             <span className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-muted-foreground">
-              विज्ञापन
+              {lang === "en" ? "Sponsored" : "विज्ञापन"}
             </span>
           ) : null}
         </div>

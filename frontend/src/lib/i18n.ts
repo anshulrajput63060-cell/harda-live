@@ -1,4 +1,5 @@
 import { createContext, useContext } from "react";
+import { PHRASES_EN } from "@/lib/phrases";
 
 export type Lang = "hi" | "en";
 
@@ -123,4 +124,13 @@ export const LanguageContext = createContext<{
 
 export function useLang() {
   return useContext(LanguageContext);
+}
+
+/**
+ * Translates a Hindi interface string to English when the site language is English.
+ * Unknown strings come back unchanged.
+ */
+export function useTr() {
+  const { lang } = useLang();
+  return (text: string) => (lang === "en" ? (PHRASES_EN[text] ?? text) : text);
 }

@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { BreakingTicker } from "@/components/layout/BreakingTicker";
+import { FloatingActionWheel } from "@/components/layout/FloatingActionWheel";
 import { getData } from "@/lib/api";
 import type { Article } from "@/types";
 
@@ -30,6 +31,7 @@ export function PublicLayout() {
       </main>
       <Footer />
       <MobileBottomNav />
+      <FloatingActionWheel />
     </div>
   );
 }

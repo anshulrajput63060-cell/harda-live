@@ -20,13 +20,14 @@ import { SmartImage } from "@/components/common/SmartImage";
 import { SectionHeading } from "@/components/common/States";
 import { ArticleCard } from "@/components/news/ArticleCard";
 import { formatDate, formatEventRange, formatNumber, formatTime } from "@/lib/format";
-import { useLang } from "@/lib/i18n";
+import { useLang, useTr } from "@/lib/i18n";
 import { apiMessage, postData } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import type { Ad, Article, Category, Doctor, EventItem } from "@/types";
 
 export function SearchStrip({ categories }: { categories: Category[] }) {
+  const tr = useTr();
   const navigate = useNavigate();
   const [value, setValue] = useState("");
 
@@ -44,13 +45,13 @@ export function SearchStrip({ categories }: { categories: Category[] }) {
           <Input
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            placeholder="खबर, श्रेणी या शब्द खोजें…"
-            aria-label="खबर खोजें"
+            placeholder={tr("खबर, श्रेणी या शब्द खोजें…")}
+            aria-label={tr("खबर खोजें")}
             className="h-12 rounded-none border-input bg-muted/40 pl-11 text-[16px]"
           />
         </div>
         <Button type="submit" className="h-12 px-6 text-[14px]">
-          खोजें
+          {tr("खोजें")}
         </Button>
       </form>
       {categories.length ? (
@@ -78,6 +79,7 @@ export function HeroSection({ featured, latest = [] }: { featured: Article[]; la
     .filter((article) => article.id !== lead.id && !side.some((item) => item.id === article.id))
     .slice(0, 4);
   const { lang } = useLang();
+  const tr = useTr();
 
   return (
     <section className="container-page pt-6">
@@ -88,13 +90,13 @@ export function HeroSection({ featured, latest = [] }: { featured: Article[]; la
             <div className="mt-6 border-t border-border pt-4">
               <div className="flex items-center justify-between">
                 <h2 className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-foreground">
-                  और खबरें
+                  {tr("और खबरें")}
                 </h2>
                 <Link
                   to="/news"
                   className="text-[12px] font-bold uppercase tracking-[0.1em] text-primary hover:underline"
                 >
-                  सभी →
+                  {tr("सभी →")}
                 </Link>
               </div>
               <div className="mt-3 grid gap-x-8 gap-y-4 sm:grid-cols-2">
@@ -109,7 +111,7 @@ export function HeroSection({ featured, latest = [] }: { featured: Article[]; la
         <div className="lg:col-span-4 lg:border-l lg:border-border lg:pl-7">
           <div className="flex items-center justify-between border-b border-foreground/80 pb-2">
             <span className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-foreground">
-              ताज़ा अपडेट
+              {tr("ताज़ा अपडेट")}
             </span>
             <span className="inline-flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-foreground">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />
@@ -140,7 +142,7 @@ export function HeroSection({ featured, latest = [] }: { featured: Article[]; la
             to="/news"
             className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-primary hover:gap-2.5"
           >
-            सभी खबरें <ArrowRight className="h-3 w-3" />
+            {tr("सभी खबरें")} <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
       </div>
@@ -149,13 +151,16 @@ export function HeroSection({ featured, latest = [] }: { featured: Article[]; la
 }
 
 export function AdSlot({ ad, className }: { ad?: Ad; className?: string }) {
+  const { lang } = useLang();
+  const tr = useTr();
+  const adLabel = lang === "en" ? "Advertisement" : "विज्ञापन";
   if (!ad) {
     return (
       <div className={cn("border border-dashed border-border px-4 py-7 text-center", className)}>
-        <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-muted-foreground">विज्ञापन</p>
-        <p className="mt-2 text-[14.5px] text-muted-foreground">यहाँ आपका विज्ञापन हो सकता है</p>
+        <p className="text-[11.5px] font-bold uppercase tracking-[0.14em] text-muted-foreground">{adLabel}</p>
+        <p className="mt-2 text-[14.5px] text-muted-foreground">{tr("यहाँ आपका विज्ञापन हो सकता है")}</p>
         <Link to="/advertise" className="mt-1 inline-block text-[12px] font-bold uppercase tracking-[0.1em] text-primary hover:underline">
-          दरें देखें →
+          {tr("दरें देखें →")}
         </Link>
       </div>
     );
@@ -169,7 +174,7 @@ export function AdSlot({ ad, className }: { ad?: Ad; className?: string }) {
     >
       <div className="flex items-center justify-between border-b border-border px-3 py-1.5">
         <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-muted-foreground">
-          विज्ञापन
+          {adLabel}
         </span>
         <span className="text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground/60">{ad.sponsor}</span>
       </div>
@@ -189,11 +194,14 @@ export function Sidebar({
   ad?: Ad;
 }) {
   const { lang } = useLang();
+  const tr = useTr();
   return (
     <aside className="space-y-8">
       <div>
         <div className="flex items-center justify-between border-b border-foreground/80 pb-2">
-          <h2 className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-foreground">ट्रेंडिंग</h2>
+          <h2 className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-foreground">
+            {tr("ट्रेंडिंग")}
+          </h2>
           <TrendingUp className="h-3.5 w-3.5 text-primary" />
         </div>
         <ol className="divide-y divide-border">
@@ -210,7 +218,7 @@ export function Sidebar({
                   {article.title}
                 </Link>
                 <p className="mt-1 text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
-                  {article.category?.name} · {formatNumber(article.views)} व्यूज़
+                  {article.category?.name} · {formatNumber(article.views)} {lang === "en" ? "views" : "व्यूज़"}
                 </p>
               </div>
             </li>
@@ -223,7 +231,9 @@ export function Sidebar({
       <div className="border border-border">
         <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
           <Eye className="h-3.5 w-3.5 text-primary" />
-          <h3 className="text-[11.5px] font-bold uppercase tracking-[0.14em]">सबसे ज़्यादा पढ़ी गई</h3>
+          <h3 className="text-[11.5px] font-bold uppercase tracking-[0.14em]">
+            {tr("सबसे ज़्यादा पढ़ी गई")}
+          </h3>
         </div>
         <ul className="divide-y divide-border px-4">
           {popular.slice(0, 5).map((article) => (
@@ -248,6 +258,7 @@ export function Sidebar({
 }
 
 export function NewsletterCard() {
+  const tr = useTr();
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -257,7 +268,7 @@ export function NewsletterCard() {
     setBusy(true);
     try {
       await postData("/public/newsletter", { email: email.trim() });
-      toast.success("सब्सक्रिप्शन सफल — धन्यवाद!");
+      toast.success(tr("सब्सक्रिप्शन सफल — धन्यवाद!"));
       setEmail("");
     } catch (error) {
       toast.error(apiMessage(error));
@@ -268,12 +279,12 @@ export function NewsletterCard() {
 
   return (
     <div className="bg-[#0d0f12] p-5 text-white">
-      <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-white/40">न्यूज़लेटर</p>
+      <p className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-white/40">{tr("न्यूज़लेटर")}</p>
       <h3 className="mt-2 font-serif text-[19px] font-bold leading-snug text-white">
-        सुबह की खबरें, सीधे इनबॉक्स में
+        {tr("सुबह की खबरें, सीधे इनबॉक्स में")}
       </h3>
       <p className="mt-1.5 text-[14px] leading-relaxed text-white/50">
-        हरदा की 10 बड़ी खबरें हर सुबह 8 बजे। कोई स्पैम नहीं।
+        {tr("हरदा की 10 बड़ी खबरें हर सुबह 8 बजे। कोई स्पैम नहीं।")}
       </p>
       <form onSubmit={submit} className="mt-3 space-y-2">
         <Input
@@ -281,12 +292,12 @@ export function NewsletterCard() {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          placeholder="आपका ईमेल"
-          aria-label="ईमेल पता"
+          placeholder={tr("आपका ईमेल")}
+          aria-label={tr("ईमेल पता")}
           className="rounded-none border-white/15 bg-white/5 text-white placeholder:text-white/30 focus-visible:border-white/40 focus-visible:ring-white/20"
         />
         <Button type="submit" className="w-full" disabled={busy}>
-          <Send /> {busy ? "भेज रहे हैं…" : "सब्सक्राइब करें"}
+          <Send /> {busy ? tr("भेज रहे हैं…") : tr("सब्सक्राइब करें")}
         </Button>
       </form>
     </div>
@@ -294,15 +305,16 @@ export function NewsletterCard() {
 }
 
 export function CategoriesGrid({ categories }: { categories: Category[] }) {
+  const tr = useTr();
   if (!categories.length) return null;
   return (
     <section className="container-page mt-12">
       <SectionHeading
-        title="जिला समाचार"
-        subtitle="श्रेणी के अनुसार हरदा की खबरें पढ़ें"
+        title={tr("जिला समाचार")}
+        subtitle={tr("श्रेणी के अनुसार हरदा की खबरें पढ़ें")}
         action={
           <Link to="/news" className="text-[12px] font-bold uppercase tracking-[0.1em] text-primary hover:underline">
-            सभी श्रेणियाँ →
+            {tr("सभी श्रेणियाँ →")}
           </Link>
         }
       />
@@ -338,15 +350,16 @@ const EVENT_TYPES: Record<string, string> = {
 };
 
 export function EventsRow({ events }: { events: EventItem[] }) {
+  const tr = useTr();
   if (!events.length) return null;
   return (
     <section className="container-page mt-12">
       <SectionHeading
-        title="हरदा गतिविधियाँ"
-        subtitle="आगामी कार्यक्रम, त्योहार और सामुदायिक आयोजन"
+        title={tr("हरदा गतिविधियाँ")}
+        subtitle={tr("आगामी कार्यक्रम, त्योहार और सामुदायिक आयोजन")}
         action={
           <Link to="/activities" className="text-[12px] font-bold uppercase tracking-[0.1em] text-primary hover:underline">
-            सभी कार्यक्रम →
+            {tr("सभी कार्यक्रम →")}
           </Link>
         }
       />
@@ -370,7 +383,7 @@ export function EventsRow({ events }: { events: EventItem[] }) {
                 </div>
               </Link>
               <div className="p-4">
-                <span className="kicker">{EVENT_TYPES[event.type] || event.type}</span>
+                <span className="kicker">{tr(EVENT_TYPES[event.type] || event.type)}</span>
                 <h3 className="mt-2 font-serif text-[17.5px] font-bold leading-snug group-hover:text-primary">
                   <Link to={`/activities/${event.slug}`}>{event.title}</Link>
                 </h3>
@@ -394,15 +407,16 @@ export function EventsRow({ events }: { events: EventItem[] }) {
 }
 
 export function DoctorsRow({ doctors }: { doctors: Doctor[] }) {
+  const tr = useTr();
   if (!doctors.length) return null;
   return (
     <section className="container-page mt-12">
       <SectionHeading
-        title="हरदा डॉक्टर"
-        subtitle="सत्यापित चिकित्सक एवं क्लिनिक जानकारी"
+        title={tr("हरदा डॉक्टर")}
+        subtitle={tr("सत्यापित चिकित्सक एवं क्लिनिक जानकारी")}
         action={
           <Link to="/doctors" className="text-[12px] font-bold uppercase tracking-[0.1em] text-primary hover:underline">
-            पूरी सूची →
+            {tr("पूरी सूची →")}
           </Link>
         }
       />
@@ -437,13 +451,14 @@ export function DoctorsRow({ doctors }: { doctors: Doctor[] }) {
       </div>
       <p className="mt-3 flex items-center gap-1.5 text-[12.5px] text-muted-foreground">
         <Stethoscope className="h-3.5 w-3.5" />
-        केवल सत्यापित जानकारी। आपात स्थिति में तुरंत 108 पर संपर्क करें।
+        {tr("केवल सत्यापित जानकारी। आपात स्थिति में तुरंत 108 पर संपर्क करें।")}
       </p>
     </section>
   );
 }
 
 export function AnnouncementsStrip({ items }: { items: Article[] }) {
+  const tr = useTr();
   if (!items.length) return null;
   return (
     <section className="container-page mt-9">
@@ -451,13 +466,13 @@ export function AnnouncementsStrip({ items }: { items: Article[] }) {
         <div className="flex items-center gap-2">
           <Megaphone className="h-4 w-4 text-primary" />
           <h2 className="text-[12px] font-bold uppercase tracking-[0.14em] text-foreground">
-            सार्वजनिक सूचनाएँ
+            {tr("सार्वजनिक सूचनाएँ")}
           </h2>
           <Link
             to="/category/announcements"
             className="ml-auto text-[12px] font-bold uppercase tracking-[0.1em] text-primary hover:underline"
           >
-            सभी →
+            {tr("सभी →")}
           </Link>
         </div>
         <ul className="mt-3 grid gap-x-8 gap-y-2 md:grid-cols-2">
@@ -476,10 +491,11 @@ export function AnnouncementsStrip({ items }: { items: Article[] }) {
 }
 
 export function GalleryGrid({ items }: { items: { id: number; url: string; caption?: string | null }[] }) {
+  const tr = useTr();
   if (!items.length) return null;
   return (
     <section className="container-page mt-12">
-      <SectionHeading title="फोटो गैलरी" subtitle="हरदा की तस्वीरों में" />
+      <SectionHeading title={tr("फोटो गैलरी")} subtitle={tr("हरदा की तस्वीरों में")} />
       <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
         {items.slice(0, 4).map((item, index) => (
           <figure
@@ -488,7 +504,7 @@ export function GalleryGrid({ items }: { items: { id: number; url: string; capti
           >
             <SmartImage
               src={item.url}
-              alt={item.caption || "हरदा की तस्वीर"}
+              alt={item.caption || tr("हरदा की तस्वीर")}
               ratio={index === 0 ? "aspect-[4/3] md:aspect-[3/2]" : "aspect-[4/3]"}
               className="transition-transform duration-700 group-hover:scale-[1.04]"
             />
@@ -503,10 +519,11 @@ export function GalleryGrid({ items }: { items: { id: number; url: string; capti
 }
 
 export function VideosRow({ articles }: { articles: Article[] }) {
+  const tr = useTr();
   if (!articles.length) return null;
   return (
     <section className="container-page mt-12">
-      <SectionHeading title="वीडियो न्यूज़" subtitle="देखिए हरदा की खबरें वीडियो में" />
+      <SectionHeading title={tr("वीडियो न्यूज़")} subtitle={tr("देखिए हरदा की खबरें वीडियो में")} />
       <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {articles.slice(0, 3).map((article) => (
           <Link key={article.id} to={`/news/${article.slug}`} className="group">
@@ -523,7 +540,7 @@ export function VideosRow({ articles }: { articles: Article[] }) {
                 </span>
               </div>
               <span className="absolute bottom-2 right-2 bg-black/75 px-1.5 py-0.5 font-latin text-[10.5px] font-bold uppercase tracking-[0.12em] text-white">
-                वीडियो
+                {tr("वीडियो")}
               </span>
             </div>
             <h3 className="mt-3 clamp-2 font-serif text-[17px] font-semibold leading-snug group-hover:text-primary">
