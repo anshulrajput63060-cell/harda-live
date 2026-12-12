@@ -3,6 +3,20 @@
 Harda district (Madhya Pradesh) ki hyperlocal news aur community website.
 Frontend: React + Vite + TypeScript. Backend: Spring Boot + MySQL.
 
+## Live website
+
+https://anshulrajput63060-cell.github.io/
+
+Ye GitHub Pages par static build hai. Data `frontend/public/data/site-data.json` se aata hai.
+Naya data daalne ke liye API chalu karke ye chalayein:
+
+```bash
+bun scripts/build-static-data.mjs
+bash scripts/build-static-site.sh
+```
+
+Phir `frontend/dist` ko `anshulrajput63060-cell.github.io` repo me push karein.
+
 ## Local par kaise chalayein
 
 ```bash
