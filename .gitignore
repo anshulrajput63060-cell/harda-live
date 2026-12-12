@@ -21,3 +21,7 @@ backend/data/
 # local tool state
 .freebuff/
 .cloud-attachments/
+
+# local check screenshots
+screenshots/
+*.tsbuildinfo
